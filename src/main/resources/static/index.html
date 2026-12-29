@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clareia · Calendário</title>
+  <link rel="stylesheet" href="/agenda.css">
+  <link rel="icon" href="data:,">
+  <script type="module" src="/agenda.js"></script>
+</head>
+<body>
+<header>
+  <strong class="marca"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#125650"/><circle cx="20" cy="18" r="9" fill="#ffca72"/><path d="M6 23h28M12 29h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Clareia</strong>
+  <button id="perfil" hidden></button>
+</header>
+<main id="acesso">
+  <section class="paisagem">
+    <small>Calendário e previsão do tempo</small>
+    <h1>Seus planos,<br>faça chuva ou sol.</h1>
+  </section>
+  <form id="login">
+    <h2 id="saudacao">Boas-vindas</h2>
+    <p id="orientacao">Entre para acessar sua agenda.</p>
+    <label id="nomeCampo" hidden>Nome<input id="nome" autocomplete="name" maxlength="150"></label>
+    <label>E-mail<input id="email" type="email" autocomplete="username" required maxlength="255" placeholder="voce@exemplo.com"></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required maxlength="128" placeholder="Digite sua senha"></label>
+    <p role="alert"></p>
+    <button class="principal" id="entrar">Entrar →</button>
+    <button type="button" class="link" id="alternar">Criar uma conta</button>
+  </form>
+</main>
+<main id="agenda" hidden>
+  <nav>
+    <h1 id="mes"></h1>
+    <div class="linha">
+      <button id="anterior" aria-label="Mês anterior">‹</button>
+      <button id="hoje">Hoje</button>
+      <button id="proximo" aria-label="Próximo mês">›</button>
+    </div>
+    <button id="novo" class="principal">＋ Novo evento</button>
+  </nav>
+  <p role="alert"></p>
+  <div class="painel">
+    <section id="grade" aria-label="Calendário mensal"></section>
+    <aside>
+      <div class="paisagem"><small id="semana"></small><h2 id="dia"></h2></div>
+      <div id="lista" aria-live="polite"></div>
+      <button id="atualizar" class="link">↻ Atualizar agenda</button>
+      <p id="zona"></p>
+    </aside>
+  </div>
+</main>
+<dialog id="conta">
+  <button class="fechar" aria-label="Fechar">×</button>
+  <h2>Minha conta</h2>
+  <p id="identidade"></p>
+  <label>Meu ID para receber convites<input readonly id="meuId"></label>
+  <form id="preferencias">
+    <label>Fuso horário<input list="fusos" id="fuso" required></label>
+    <datalist id="fusos"></datalist>
+    <button class="principal">Salvar fuso</button>
+  </form>
+  <p role="alert"></p>
+  <button id="sair" class="link">Sair da conta</button>
+</dialog>
+<dialog id="editor">
+  <button class="fechar" aria-label="Fechar">×</button>
+  <h2 id="acao"></h2>
+  <form id="evento">
+    <div class="linha">
+      <label>Título<input id="titulo" required maxlength="200" autofocus></label>
+      <label>Cor<input type="color" id="cor" value="#16736b"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="inteiro">Dia inteiro</label>
+    <div id="diario" hidden>
+      <label>Data<input type="date" id="data"></label>
+      <label class="check"><input type="checkbox" id="bloquear">Bloquear a data na minha agenda</label>
+    </div>
+    <div id="horario">
+      <label>Início<input type="datetime-local" id="inicio" step="any"></label>
+      <label>Fim<input type="datetime-local" id="fim" step="any"></label>
+      <p id="zonaEvento"></p>
+    </div>
+    <label>Descrição<textarea id="descricao" rows="2"></textarea></label>
+    <div class="linha">
+      <label>Cidade para previsão<input type="search" id="cidade" placeholder="Opcional"></label>
+      <button type="button" id="buscar">Buscar</button>
+    </div>
+    <div id="opcoes"></div>
+    <p id="escolha"></p>
+    <button type="button" class="link" id="remover">Remover localização</button>
+    <p>Busca por <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> e <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></p>
+    <p role="alert"></p>
+    <button class="principal">Salvar evento</button>
+  </form>
+</dialog>
+<dialog id="detalhes">
+  <button class="fechar" aria-label="Fechar">×</button>
+  <h2 id="assunto"></h2>
+  <p id="quando"></p>
+  <div id="texto"></div>
+  <section class="tempo">
+    <strong id="local"></strong>
+    <div id="previsao" aria-live="polite"></div>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Previsão por Open-Meteo</a>
+  </section>
+  <div id="dono">
+    <div class="linha"><button class="principal" id="editar">Editar</button><button id="excluir">Excluir</button></div>
+    <details>
+      <summary>Compartilhar evento</summary>
+      <p>Quem recebe pode ler o evento sem reservar o horário. Use o ID que aparece em Minha conta para conceder ou revogar o acesso.</p>
+      <label>ID do destinatário<input id="destino" autocomplete="off"></label>
+      <div class="linha"><button id="conceder">Conceder leitura</button><button id="revogar">Revogar</button></div>
+      <p id="resultado" role="status"></p>
+    </details>
+  </div>
+  <p role="alert"></p>
+</dialog>
+</body>
+</html>
